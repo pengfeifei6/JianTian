@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>简填 · 网申资料</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="jobs.css"></head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><img src="icon48.png" alt="">简填</div>
+<nav><a href="#resume">我的简历</a><a href="#jobs">投递记录</a><a href="#ai">AI 设置</a><a href="#backup">资料备份</a></nav>
+<a class="practice" href="practice.html" target="_blank">练习填表 ↗</a>
+</div></header>
+<main class="wrap">
+<section id="resume">
+<div class="heading"><div><h1>我的简历</h1><p>按需填写，切换栏目时自动保存。每份简历可单独设置字段。</p></div>
+<div class="actions"><span id="saved" class="status">已保存在本机</span><button id="create">＋ 新建简历</button><button id="upload" class="primary">上传简历 · AI 解析</button></div></div>
+<div class="workspace">
+<aside><div class="profile card"><div class="pair"><strong>当前简历</strong><button id="rename" class="link">管理</button></div>
+<select id="profiles" aria-label="当前简历"></select>
+<div class="pair muted"><span id="filled"></span><b id="ratio"></b></div><progress id="bar" max="100"></progress></div>
+<div class="categories card"><input type="search" id="search" placeholder="搜索字段或别名" aria-label="搜索字段或别名"><div id="sections"></div></div></aside>
+<article><div class="card editor"><div class="pair cap"><div><h2 id="section"></h2><p id="desc"></p></div><button id="addCustom">＋ 自定义字段</button></div>
+<div id="body"></div><div id="end" class="pair"></div></div>
+<div class="foot">资料保存在当前浏览器中。标注「手动」的字段可在浮窗点选，或在预览中单独选择。</div></article>
+</div></section>
+<section id="jobs" hidden>
+<div class="heading"><div><h1>投递记录</h1><p>跟踪岗位进度，记录每场面试的收获。</p></div>
+<div class="actions"><label class="check" title="在识别为招聘的页面填写成功后保存岗位，默认待投递"><input id="autoJobs" type="checkbox" checked>填写后自动记录</label>
+<button id="jobCSV">导出表格</button><button id="jobAdd" class="primary">＋ 新增岗位</button></div></div>
+<section class="overview card" aria-labelledby="stageHeading">
+<div class="pair boardTop"><h2 id="stageHeading">投递进度总览</h2>
+<div id="jobStats" aria-label="快捷筛选"></div>
+<button type="button" id="stageExpand" class="link" aria-expanded="false" aria-controls="stageBoard">展开岗位 ▾</button></div>
+<div id="stageBoard"></div>
+</section>
+<div class="jobLayout">
+<div class="card jobIndex">
+  <div class="jobTools"><input type="search" id="jobSearch" aria-label="搜索投递记录" placeholder="搜索公司、岗位、面试题…">
+    <div><select id="jobFilter" aria-label="筛选阶段"></select><select id="jobOrder" aria-label="排序方式"><option value="recent">最近更新</option><option value="next">跟进优先</option><option value="sent">投递日期</option></select></div>
+    <div class="pair"><small id="jobN"></small><button class="link" id="jobReset">清空筛选</button></div>
+  </div>
+  <div id="jobList"></div>
+</div>
+<div id="jobDetail" class="card"></div>
+</div>
+<p class="foot">仅保存在本机。成功填写招聘页后，岗位会先记为「待投递」。提交申请后请确认投递状态。跟进提示显示在本页。</p>
+</section>
+<section id="ai" hidden class="narrow">
+<div class="heading"><div><h1>AI 设置</h1><p>开启后，模型会核对网页空白项和已有资料的字段名，插件在本机取值填写。</p></div><span class="pill" id="aiState"></span></div>
+<form id="config" class="card pad" autocomplete="off">
+<h2>连接自己的模型</h2><p>使用兼容 OpenAI 的 Chat Completions 接口。请核对域名，密钥会随请求发往这个地址。</p>
+<label>接口地址<input id="url" type="url" required placeholder="https://你的接口域名/v1"></label><small id="actual">支持基础地址或以 /chat/completions 结尾的完整地址。</small>
+<label>模型名称<input id="model" required placeholder="按服务商控制台中的模型标识填写"></label>
+<label>接口密钥（API Key）<input id="key" type="password" placeholder="粘贴你的密钥，本机无鉴权服务可留空" autocomplete="new-password"></label>
+<label class="check"><input id="remember" type="checkbox"> 在本机记住密钥</label>
+<small>默认只在本次浏览器会话中保留。勾选后以明文存入扩展本地存储，备份不含密钥。</small>
+<label class="check"><input id="enabled" type="checkbox" checked> 打开插件时默认启用 AI 辅助</label>
+<div class="callout"><b>模型能看到什么？</b><p>网页匹配仅发送栏目、字段标题和候选资料的字段名、别名，不发送填好的资料值。导入简历时，点击「发送文字并解析」会把预览中的简历正文发给你配置的接口。</p></div>
+<div class="actions"><button type="submit" class="primary">授权并保存</button><button type="button" id="test">测试连接</button><button type="button" class="link danger" id="forget">清除配置</button></div><p id="response" role="status"></p>
+</form></section>
+<section id="backup" hidden class="narrow"><div class="heading"><div><h1>资料备份</h1><p>在换电脑、移动插件目录或卸载前，先导出一份备份。</p></div></div>
+<div class="card pad"><h2>导出简历和投递记录</h2><p id="amount"></p><p>备份包含简历、自定义字段、岗位链接、面试内容及反馈，未加密。请妥善保存，不要发送给他人。</p>
+<button class="primary" id="export">导出备份</button><hr><h2>从文件恢复</h2><p>导入的简历会作为新副本加入，保留现有资料。只支持本插件导出的 JSON 文件。</p>
+<p>重复的岗位记录会保留本机版本。旧版简历备份也能导入。</p><input type="file" id="file" accept=".json,application/json" hidden><button id="import">选择备份文件</button><p id="importStatus" role="status"></p></div></section>
+</main>
+<dialog id="edit"><form id="editor"><div class="pair"><h2 id="dialogTitle"></h2><button type="button" id="close" class="link" aria-label="关闭">✕</button></div>
+<div id="inputs"></div><div id="dialogBtns" class="actions"></div></form></dialog>
+<dialog id="ingest" aria-labelledby="ingestHeading">
+<div class="pair"><h2 id="ingestHeading">上传简历 · AI 解析</h2><button id="dismiss" class="link" aria-label="关闭导入">✕</button></div>
+<p id="destination"></p>
+<div id="sourceStep">
+<label class="drop" id="drop" for="resumeFile"><b id="fileName">选择简历，或拖放到这里</b><span>文字版 PDF、DOCX、TXT、Markdown，最大 15 MB</span></label>
+<input type="file" id="resumeFile" accept=".pdf,.docx,.txt,.md" hidden>
+<div class="pair"><label for="sourceText">正文预览 · 可直接粘贴和修改</label><small id="wordCount">0 字</small></div>
+<textarea id="sourceText" placeholder="选择文件后，这里会显示在本机提取的文字。也可以粘贴简历内容…" spellcheck="false"></textarea>
+<div id="sendInfo" class="callout"></div>
+<div class="pair"><a id="toConfig" href="#ai">前往 AI 设置</a><button class="primary" id="parseResume" disabled>发送文字并解析</button></div>
+</div>
+<div id="reviewStep" hidden>
+<div class="pair"><label class="check"><input type="checkbox" id="selectNew" checked>选择全部空白项</label><small id="reviewCount"></small></div>
+<div id="extracted"></div>
+<div class="pair"><button id="sourceBack">返回正文</button><button class="primary" id="commitResume">一键填入</button></div>
+</div>
+<p id="parseState" role="status"></p>
+</dialog>
+<dialog id="jobDialog" aria-labelledby="jobHeading"><form id="jobForm" autocomplete="off">
+<div class="pair"><h2 id="jobHeading"></h2><button class="link" type="button" id="jobClose" aria-label="关闭">✕</button></div>
+<div id="jobInputs" class="grid"></div><p id="jobError" class="bad" role="alert"></p>
+<div class="actions"><button id="jobCancel" type="button">取消</button><button id="jobSave" class="primary">保存记录</button></div>
+</form></dialog>
+<div id="toast" hidden role="status"></div>
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="manage.js"></script></body></html>

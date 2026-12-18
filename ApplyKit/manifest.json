@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "简填 · 网申助手",
+  "version": "1.5.0",
+  "minimum_chrome_version": "112",
+  "description": "用自己的 AI 解析简历，在中文网申页点选浮窗中的资料或一键匹配填写。",
+  "action": { "default_title": "简填 · 填写当前页", "default_popup": "popup.html" },
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "options_page": "manage.html",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "worker.js", "type": "module" }
+}

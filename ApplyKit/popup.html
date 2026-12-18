@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>简填</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"></head><body class="popup"><div class="panel">
+<div class="pair brandline"><div class="brand"><img src="icon48.png" alt="">简填 <small class="version">1.5.0</small></div><button id="manage" class="link">管理简历 ↗</button></div>
+<div id="host"></div>
+<div class="pair jobBar"><button class="link" id="track">＋ 记录当前岗位</button><button class="link" id="jobs">投递记录 ↗</button></div>
+<div id="controls">
+<div class="pair"><label for="profile">使用简历</label><span class="muted" id="size"></span></div>
+<select id="profile"></select>
+<div class="floatTools">
+<div class="pair"><label class="check"><input type="checkbox" id="rememberSite">本站自动显示浮窗</label><button id="toggleFloat" class="link">开启本页</button></div>
+<small id="floatHint">点击网页输入框，在右侧点选资料。</small>
+</div>
+<div class="pair settings"><label for="scope">填写范围</label><select id="scope"><option value="">全部栏目</option></select></div>
+<div class="pair settings"><label class="check"><input type="checkbox" id="useAI">AI 辅助匹配</label><button class="link" id="settings">配置接口 ↗</button></div>
+<div class="actions mainbuttons"><button id="fill" class="primary">一键填写</button><button id="preview">预览匹配</button></div>
+</div>
+<div id="status" role="status"></div>
+<div id="details" hidden></div>
+<div id="confirm" class="actions" hidden><button id="apply" class="primary">填入勾选项</button><button id="back">返回</button></div>
+<div class="pair bottom"><button class="link" id="undo">↶ 撤销上次填写</button><button class="link" id="quick">快捷复制</button></div>
+<p class="note">只填空白项，核对后请自行提交。</p>
+</div><script type="module" src="panel.js"></script></body></html>

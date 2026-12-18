@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>简填 · 练习填表</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"></head>
+<body class="practiceBody"><header><div class="wrap top"><div class="brand"><img src="icon48.png" alt="">简填</div><a href="manage.html">← 返回我的简历</a></div></header>
+<main class="wrap"><div class="heading"><div><h1>练习填表</h1><p>点击输入框，试试右侧简历浮窗。按 Esc 关闭浮窗。开启 AI 后会调用已配置的接口。</p></div><button id="reset">重置练习</button></div>
+<div class="practiceGrid"><div class="card pad" id="demo">
+<h2>基本信息</h2><div class="grid">
+<label>真实姓名<input autocomplete="off"></label><label>手机号码<input type="tel"></label>
+<label>电子邮箱<input type="email"></label><label>出生日期<input type="date"></label>
+<fieldset><legend>性别</legend><label class="check"><input type="radio" name="sex" value="1">男</label><label class="check"><input type="radio" name="sex" value="2">女</label></fieldset>
+<label>政治面貌<select><option value="">请选择</option><option>中共党员</option><option>中共预备党员</option><option>共青团员</option><option>群众</option></select></label>
+<label>身份证号<input placeholder="仅在预览中手动勾选"></label><label>验证码<input placeholder="此项会跳过"></label>
+<label>现居城市<input></label><label>邮编<input value="原有内容会保留"></label></div>
+<h2>教育经历 1</h2><div class="grid"><label>毕业院校<input></label><label>所学专业<input></label><label>学历<select><option value="">请选择</option><option>博士研究生</option><option>硕士研究生</option><option>本科</option><option>大专</option></select></label><label>毕业时间<input type="month"></label></div>
+<div class="grid" id="educationChecks">
+<label>学位<select><option value="">请选择</option><option>学士学位</option><option>硕士学位</option><option>博士学位</option><option>无学位</option></select></label>
+<label>学习形式<select><option value="">请选择</option><option>全日制</option><option>非全日制</option><option>函授</option><option>业余</option></select></label>
+<fieldset><legend>是否为全日制</legend><label class="check"><input type="radio" name="study" value="1">是</label><label class="check"><input type="radio" name="study" value="0">否</label></fieldset>
+<label>学制<select><option value="">请选择</option><option>二年制</option><option>三年制</option><option>四年制</option><option>五年制</option></select></label></div>
+<h2>实习经历 1</h2><div class="grid"><label>公司名称<input></label><label>岗位名称<input></label></div>
+<h2>实习经历 2</h2><div class="grid"><label>公司名称<input></label><label>岗位名称<input></label></div>
+<h2>其他资料</h2><div class="grid"><label class="full">自我评价<textarea></textarea></label><label class="full">开源贡献说明<textarea placeholder="可在自定义字段中添加同名字段或别名"></textarea></label><label class="full">你希望在哪座城市办公<input placeholder="可用 AI 匹配求职意向中的意向城市"></label></div>
+</div><div class="panel">
+<div class="pair brandline"><div class="brand"><img src="icon48.png" alt="">简填</div><button id="manage" class="link">管理简历 ↗</button></div>
+<div id="host"></div>
+<div id="controls">
+<div class="pair"><label for="profile">使用简历</label><span class="muted" id="size"></span></div>
+<select id="profile"></select>
+<div class="pair settings"><label for="scope">填写范围</label><select id="scope"><option value="">全部栏目</option></select></div>
+<div class="pair settings"><label class="check"><input type="checkbox" id="useAI">AI 辅助匹配</label><button class="link" id="settings">配置接口 ↗</button></div>
+<div class="actions mainbuttons"><button id="fill" class="primary">一键填写</button><button id="preview">预览匹配</button></div>
+</div>
+<div id="status" role="status"></div>
+<div id="details" hidden></div>
+<div id="confirm" class="actions" hidden><button id="apply" class="primary">填入勾选项</button><button id="back">返回</button></div>
+<div class="pair bottom"><button class="link" id="undo">↶ 撤销上次填写</button><button class="link" id="quick">快捷复制</button></div>
+<p class="note">只填空白项，核对后请自行提交。</p>
+</div></div></main><script type="module" src="panel.js"></script></body></html>

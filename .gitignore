@@ -1,0 +1,19 @@
+# 私人资料和导出内容
+简填-个人资料-*.json
+简填-投递记录-*.csv
+backup*.json
+*.docx
+*.pdf
+*.csv
+*.xlsx
+*.pem
+*.key
+*.crx
+.env
+.env.*
+private/
+node_modules/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
